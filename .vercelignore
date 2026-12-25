@@ -21,3 +21,5 @@ lib/*
 !components/drive.css
 !components/acrylic.ts
 !components/enamel.ts
+
+portfolio-web/node_modules/
