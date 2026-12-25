@@ -5,7 +5,7 @@
     "postinstall":"npm --prefix portfolio-web install --include=dev",
     "dev:portfolio":"npm --prefix portfolio-web run dev",
     "build:portfolio":"npm --prefix portfolio-web run build",
-    "build":"npm run build:portfolio",
+    "build":"npm --prefix portfolio-web run build -- --outDir ../dist",
     "dev":"npm run dev:portfolio"
   }
 }
