@@ -1,0 +1,135 @@
+.story {
+  display: grid;
+  grid-template-columns: 28.26% 1fr;
+  background: white;
+  color: #344051;
+  font:
+    16px/24px GeneralWeb,
+    Arial,
+    sans-serif;
+  min-height: 100vh;
+}
+.story :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  font: inherit;
+}
+.story :is(h1, h2) {
+  font-size: 18px;
+  line-height: 28px;
+  color: #141c24;
+}
+.story :is(aside, article, .intro) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.story aside,
+.story article {
+  padding: clamp(28px, 3.89vw, 72px);
+}
+.story aside {
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  min-height: 100dvh;
+  overflow: auto;
+  gap: 32px;
+  border-right: 1px solid #e4e7ec;
+  font:
+    14px/22px Triangle,
+    monospace;
+}
+.story small {
+  display: block;
+  text-transform: uppercase;
+  color: #637083;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.story nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.story nav a,
+.story .back {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid #cfd4db;
+}
+.story .back {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  font: 22px Arial;
+  border-radius: 4px;
+}
+.story nav a:first-child {
+  background: #242424;
+  color: white;
+}
+.story a:hover {
+  opacity: 0.7;
+}
+.story article {
+  min-width: 0;
+  max-width: 1160px;
+}
+.story article img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.story article .plain {
+  max-width: 420px;
+  align-self: center;
+}
+.story article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story ul {
+  padding-left: 22px;
+}
+@media (max-width: 900px) {
+  .story {
+    display: block;
+  }
+  .story aside {
+    position: static;
+    min-height: 0;
+    max-height: none;
+    gap: 20px;
+    border: 0;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  .story aside,
+  .story article {
+    padding: 28px 22px;
+  }
+  .story article {
+    gap: 18px;
+  }
+}
+.story { overflow-wrap: anywhere; }
+.story .back { width: 44px; min-height: 44px; }
+.story article > * { max-width: 100%; }
+.story article .plain { max-width: min(420px,100%); }
+@media (max-width: 900px) {
+  .story aside, .story article {
+    padding-inline: clamp(18px,5vw,44px);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .story article { padding-bottom: max(40px,env(safe-area-inset-bottom)); }
+  .story nav { gap: 10px; width: 100%; }
+  .story nav a { padding-inline: 12px; }
+}
+@media (max-width: 480px) {
+  .story nav a { flex: 1 1 120px; text-align: center; padding-inline: 6px; }
+}

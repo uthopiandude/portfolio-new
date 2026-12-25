@@ -1,0 +1,141 @@
+.boot-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  outline: none;
+}
+.boot-stage::backdrop {
+  background: transparent;
+}
+body:has(.boot-stage) {
+  overflow: hidden;
+}
+.boot-scene,
+.boot-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.boot-scene {
+  display: grid;
+  place-items: center;
+  background: #030303;
+  animation: bootFade 0.33s both;
+}
+.boot-machine {
+  position: relative;
+  width: min(98vw, 105dvh, 960px);
+  aspect-ratio: 700/540;
+  container-type: inline-size;
+  transform-origin: 50% 30%;
+  animation: arrive 0.65s ease-out both;
+}
+.boot-machine svg {
+  display: block;
+  overflow: visible;
+}
+.boot-disk {
+  position: absolute;
+  aspect-ratio: 415/398;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 3px 2px #0005);
+}
+.boot-disk img {
+  position: absolute;
+  width: 117.83%;
+  max-width: none;
+  top: -7.79%;
+  left: -9.88%;
+}
+.boot-screen {
+  position: absolute;
+  left: 30%;
+  top: 11%;
+  width: 40%;
+  height: 38%;
+  color: #86fa94;
+  padding: 2.4%;
+  font:
+    1.62cqw/1.45 Triangle,
+    monospace;
+  letter-spacing: 0.035em;
+  text-shadow: 0 0 5px #46f669;
+  animation: bootFade 0.3s 0.32s both;
+}
+.boot-screen:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#0002 0 1px, transparent 1px 3px);
+}
+.boot-log {
+  animation: bootFade 0.1s 1.4s both;
+}
+.boot-log i {
+  display: block;
+  height: 1.3cqw;
+  margin-top: 0.6cqw;
+  background: repeating-linear-gradient(90deg, #8dffa0 0 4%, transparent 4% 5%);
+  animation: readDisk 0.65s steps(20) 1.48s both;
+}
+.boot-led {
+  position: absolute;
+  left: 38.7%;
+  top: 72.7%;
+  width: 1.3%;
+  height: 0.65%;
+  background: #453c28;
+  animation: readLED 0.13s steps(2) 1.35s 7;
+}
+.boot-stage .boot-scene {
+  animation:
+    bootFade 0.34s both,
+    enterArticle 0.29s ease-in 2.12s forwards;
+  transform-origin: 50% 37%;
+}
+@keyframes bootFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes readDisk {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes readLED {
+  50% {
+    background: #8aff6d;
+    box-shadow: 0 0 6px #80ff67;
+  }
+}
+@keyframes enterArticle {
+  to {
+    scale: 1.14;
+    filter: brightness(0);
+  }
+}
