@@ -1,1 +1,38 @@
-{"framework":null,"buildCommand":"npm run build:portfolio","outputDirectory":"portfolio-web/dist","devCommand":"npm run dev:portfolio"}
+{
+  "framework": null,
+  "buildCommand": "npm --prefix portfolio-web run build",
+  "outputDirectory": "portfolio-web/dist",
+  "devCommand": "npm --prefix portfolio-web run dev",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ],
+  "installCommand": "npm ci --prefix portfolio-web --ignore-scripts"
+}

@@ -36,3 +36,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+/portfolio-web/node_modules/
+/portfolio-web/dist/
