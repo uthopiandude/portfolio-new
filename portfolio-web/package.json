@@ -16,7 +16,7 @@
     "three": "0.180.0"
   },
   "devDependencies": {
-    "vite": "7.3.8"
+    "vite": "8.4.5"
   },
   "overrides": {
     "postcss": "8.5.32"
